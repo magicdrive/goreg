@@ -4,7 +4,7 @@
   "description": "CI-only: the Renovate whose renovate-config-validator checks renovate.json (make renovate-check). Never a runtime dependency.",
   "license": "UNLICENSED",
   "dependencies": {
-    "renovate": "45.16.1"
+    "renovate": "45.35.0"
   },
   "overrides": {
     "renovate": {
