@@ -3,7 +3,7 @@
 // license that can be found in the LICENSE file.
 
 // Package linesafe is the FormatOnly path of golang.org/x/tools/imports
-// (v0.53.0: internal/imports Process, formatFile, sortImports, sortSpecs,
+// (v0.54.0: internal/imports Process, formatFile, sortImports, sortSpecs,
 // mergeImports, the import groups of fix.go, and go/ast/astutil.Imports),
 // copied so that one defect can be fixed: those functions computed line
 // numbers with token.File.Line, which applies //line directives, and passed
@@ -154,7 +154,7 @@ var importToGroup = []func(localPrefix, importPath string) (num int, ok bool){
 		return
 	},
 	func(_, importPath string) (num int, ok bool) {
-		firstComponent := strings.Split(importPath, "/")[0]
+		firstComponent, _, _ := strings.Cut(importPath, "/")
 		if strings.Contains(firstComponent, ".") {
 			return 1, true
 		}
